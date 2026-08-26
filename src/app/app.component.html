@@ -1,0 +1,43 @@
+<style>.real-page{padding:0;user-select:none}.real-page img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}</style>
+<main (contextmenu)="$event.preventDefault()" (dragstart)="$event.preventDefault()">
+  <nav class="nav wrap">
+    <a class="brand" href="#top"><span class="brand-mark">C</span> Chapterly</a>
+    <div class="nav-links"><a href="#preview">Preview</a><a href="#about">About</a><button class="library" (click)="purchased() ? showToast('Opening your library…') : openCheckout()">My library</button></div>
+  </nav>
+
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">DIGITAL EDITION</p>
+      <h1>Sample August<br><em>Book.</em></h1>
+      <p class="intro">Read the opening two pages for free, then purchase secure access to continue with the full 41-page book.</p>
+      <div class="actions">
+        <button class="primary" (click)="openCheckout()">Get the full book <span>→</span></button>
+        <button class="text-button" (click)="downloadSample()">↓ Download free preview</button>
+      </div>
+      <div class="metadata"><span><strong>Sample August Book</strong></span><i></i><span>41 pages</span><i></i><span>Protected PDF</span></div>
+    </div>
+    <div class="book-stage" aria-label="Book cover for Make Room for What Matters">
+      <div class="halo"></div><div class="book-shadow"></div>
+      <div class="cover"><p>DIGITAL EDITION</p><h2>SAMPLE<br>AUGUST<br><em>BOOK</em></h2><span>READ THE FIRST TWO PAGES FREE</span><b>CHAPTERLY</b></div>
+      <div class="page-peek"></div>
+    </div>
+  </section>
+
+  <section class="preview-section" id="preview">
+    <div class="wrap preview-head"><div><p class="eyebrow">TAKE A LOOK INSIDE</p><h2>Read the first two pages</h2></div><button class="outline" (click)="downloadSample()">↓ Download sample PDF</button></div>
+    <div class="wrap preview-layout">
+      <div class="page-viewer">
+        <div class="paper real-page"><img [src]="previewSource()" [alt]="'Sample August Book, page ' + selectedPreview()" draggable="false"></div>
+        <div class="pager"><button [class.active]="selectedPreview() === 1" (click)="selectPage(1)">01</button><span></span><button [class.active]="selectedPreview() === 2" (click)="selectPage(2)">02</button></div>
+      </div>
+      <aside class="unlock-card"><div class="lock">⌁</div><p class="eyebrow">KEEP READING</p><h3>The remaining 39 pages<br>are ready for you.</h3><p>Purchase access to unlock the complete PDF securely in your library.</p><div class="price"><span>Full book · 41 pages</span><strong>₹299</strong></div><button class="primary wide" (click)="openCheckout()">Unlock full access <span>→</span></button><small>Secure checkout · Protected delivery</small></aside>
+    </div>
+  </section>
+
+  <section class="about wrap" id="about"><p class="eyebrow">A NOTE FROM THE AUTHOR</p><blockquote>“You don't need to add another thing to become more yourself. You only need to return to what already matters.”</blockquote><p>— Elena Rivers</p></section>
+
+  <footer class="wrap"><a class="brand" href="#top"><span class="brand-mark">C</span> Chapterly</a><span>© 2026 Chapterly Editions</span><span>Made for unhurried reading.</span></footer>
+
+  <div class="overlay" *ngIf="checkoutOpen()" (click)="closeCheckout()"><section class="checkout" (click)="$event.stopPropagation()"><button class="close" (click)="closeCheckout()">×</button><p class="eyebrow">SECURE CHECKOUT</p><h2>Sample August Book</h2><div class="order"><span>Digital book · 41-page PDF</span><strong>₹299</strong></div><label>Email address<input type="email" placeholder="you@example.com"></label><label>Card details<input type="text" placeholder="1234  1234  1234  1234"></label><button class="primary wide" (click)="completePurchase()">Pay ₹299 securely <span>→</span></button><small>Payment and a protected PDF delivery endpoint must be connected before publishing.</small></section></div>
+  <div class="toast" *ngIf="toast()">{{ toast() }}</div>
+</main>
